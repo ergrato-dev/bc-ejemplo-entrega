@@ -1,0 +1,13 @@
+import { readFile } from "node:fs/promises";
+import type { Book } from "./types.js";
+
+export async function readCatalog(path: string): Promise<Book[]> {
+  let raw: string;
+  try {
+    raw = await readFile(path, "utf-8");
+  } catch {
+    console.error(`Error: no se encontró el catálogo en "${path}".`);
+    process.exit(1);
+  }
+  return JSON.parse(raw) as Book[];
+}
